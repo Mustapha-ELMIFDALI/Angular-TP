@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Products } from './products';
 
 describe('Products', () => {
@@ -8,15 +8,22 @@ describe('Products', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Products],
+      imports: [Products, HttpClientTestingModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Products);
     component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('keyword should start empty', () => {
+    expect(component.keyword).toBe('');
+  });
+
+  it('products should start as empty array', () => {
+    expect(component.products).toEqual([]);
   });
 });
