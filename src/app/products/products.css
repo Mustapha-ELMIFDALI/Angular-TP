@@ -1,0 +1,15 @@
+.table th {
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.input-group .form-control:focus {
+  box-shadow: none;
+  border-color: #0d6efd;
+}
